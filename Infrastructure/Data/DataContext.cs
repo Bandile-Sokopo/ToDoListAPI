@@ -8,9 +8,16 @@ using System.Threading.Tasks;
 
 namespace Infrastructure.Data
 {
-    public class DataContext : DbContext
+    public class DataContext(DbContextOptions options) : DbContext(options)
     {
         DbSet<User> Users { get; set; }
         DbSet<Item> ToDoList { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            builder.Entity<User>()
+                .HasIndex(u => u.Email)
+                .IsUnique();
+        }
     }
 }
